@@ -1,56 +1,74 @@
-# riff.quest Desktop App
+# Riff Quest: guitar practice app for Windows, macOS and Linux
 
-**Desktop app for [riff.quest](https://riff.quest)** — the free guitar practice tracker with native low-latency audio, real-time pitch detection, and structured practice plans. This repository hosts the **desktop app releases** (installer downloads + auto-update feed) for Windows and Linux.
+Riff Quest is a free guitar practice tracker. You log what you play, and it turns that time into points, a streak, a level and a place on the rankings. This repository holds the installers for the desktop app, which reads your guitar straight from an audio interface.
 
-[![Latest release](https://img.shields.io/github/v/release/Michaljapko/riff-quest-releases?label=latest%20version&color=06b6d4)](https://github.com/Michaljapko/riff-quest-releases/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Michaljapko/riff-quest-releases/total?label=downloads&color=06b6d4)](https://github.com/Michaljapko/riff-quest-releases/releases)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-06b6d4)](https://github.com/Michaljapko/riff-quest-releases/releases/latest)
+**[Download the latest version](https://github.com/Michaljapko/riff-quest-releases/releases/latest)** · [See what the desktop app does](https://riff.quest/features/desktop-guitar-practice-app) · [Use it in the browser](https://riff.quest)
 
-## Download
+[![Latest version](https://img.shields.io/github/v/release/Michaljapko/riff-quest-releases?label=version&color=06b6d4)](https://github.com/Michaljapko/riff-quest-releases/releases/latest)
 
-Grab the installer for your OS from the [latest release](https://github.com/Michaljapko/riff-quest-releases/releases/latest):
+![A guitar exercise in Riff Quest: scrolling tablature with a metronome at 80 bpm and a session timer](images/guitar-practice-session.webp)
 
-- 🪟 **Windows** — `riff.quest-Setup-<version>.exe`
-- 🐧 **Linux** — `riff.quest-<version>.AppImage` (make it executable, then run: `chmod +x riff.quest-*.AppImage`)
+## Which file do I download?
 
-Ignore `latest.yml` / `latest-linux.yml` in the assets — those are auto-update feed files, not installers. The app auto-updates in the background, so you only need to install it once.
+Open the [latest release](https://github.com/Michaljapko/riff-quest-releases/releases/latest) and pick one file under **Assets**:
 
-## What is riff.quest?
+| System | File |
+| --- | --- |
+| Windows, 64-bit | `riff.quest-Setup-<version>.exe` |
+| macOS, Apple Silicon (M1 and newer) | `riff.quest-<version>-arm64.dmg` |
+| Linux, 64-bit | `riff.quest-<version>.AppImage` |
 
-[riff.quest](https://riff.quest) is a guitar practice tracker built for guitarists who want structure and real feedback, not just a metronome and a timer. The desktop app wraps the full web app in a native shell with:
+You can ignore the `.yml` and `.blockmap` files. The app uses them to update itself.
 
-- **Native ASIO / WASAPI audio input** — real hardware-level audio capture instead of the browser's mic pipeline, for lower latency and better pitch-detection accuracy.
-- **Real-time pitch detection & tuner** — see what note you're actually playing, live, while you practice.
-- **Guided practice sessions** — structured plans, scales, chords, and songs with progress tracking per exercise.
-- **XP, streaks & leaderboards** — practice consistency turned into an actual progression system.
-- **Guitar Pro (.gp) file support** — practice along to real tabs, not just static sheets.
-- **Automatic background updates** — always on the latest version, no manual reinstalls.
+There is no build for Intel Macs. Riff Quest works there [in the browser](https://riff.quest).
 
-Guitar practice app · guitar tracker · guitar practice tracker · ASIO guitar app · WASAPI low latency audio · pitch detection app · Windows guitar practice software.
+## First launch
 
-## FAQ
+The installers aren't signed with a paid certificate, so your system stops the app once.
 
-**Is riff.quest free?**
-Yes — the core app (practice tracking, sessions, plans, leaderboard) is free to use.
+- **Windows:** choose **More info**, then **Run anyway**.
+- **macOS 15 and newer:** try to open the app, then go to **System Settings → Privacy & Security** and choose **Open Anyway**.
+- **macOS 14 and older:** right-click the app and choose **Open**.
+- **Linux:** make the file executable with `chmod +x riff.quest-*.AppImage`, then run it.
 
-**Do I need an account?**
-Yes, a free riff.quest account syncs your practice history and progress across web and desktop.
+After that the app downloads new versions by itself.
 
-**Does the desktop app replace the web app?**
-No — it's the same riff.quest app in a native shell, with added native audio support for lower-latency pitch detection. Everything else works the same as [riff.quest](https://riff.quest) in your browser.
+## What the desktop app adds
 
-**Where's the source code?**
-This repository hosts release binaries only — riff.quest's source isn't open source. For bugs or feature requests, use the links below.
+### Direct guitar input
 
-**What platforms are supported?**
-Windows and Linux (AppImage). macOS support is being evaluated.
+The app opens your audio interface through ASIO or WASAPI on Windows and Core Audio on macOS. On one Windows computer with the same interface, input latency was 12 ms in the app and 120 ms in the browser. Your driver and buffer size change these numbers.
 
-## Support & community
+### Tone Studio and VST3 plugins
 
-- 🌐 App: [riff.quest](https://riff.quest)
-- 📝 Blog & guides: [riff.quest/blog](https://riff.quest/blog)
-- 💬 Discord: [discord.gg/6yJmsZW2Ne](https://discord.gg/6yJmsZW2Ne)
+Play through a built-in amp, load Neural Amp Modeler captures (`.nam`) and use your own cabinet impulse responses (`.wav`). On Windows and Apple Silicon Macs you can also build a rack from VST3 plugins you own.
 
----
+![Tone Studio in the Riff Quest desktop app: a gate, overdrive, Classic amp, cabinet and delay, with the amp's knobs below](images/tone-studio-guitar-amp.webp)
 
-© riff.quest. This repository distributes proprietary desktop builds of riff.quest; it does not contain application source code.
+### Play along with the recording
+
+Line up an audio file with a Guitar Pro tab. The recording then follows your practice tempo.
+
+![Lining up a recording with a guitar tab in Riff Quest: the waveform above, the tab's numbered bars below](images/align-recording-with-tab.webp)
+
+Your account and progress are the same as on the website.
+
+## Questions
+
+**Is it free?**
+Yes. The app comes with a Riff Quest account, which is also free.
+
+**Do I need an audio interface?**
+No. You can practice and log sessions without connecting anything. Note detection also works with a microphone.
+
+**Does it work offline?**
+No. The app needs an internet connection.
+
+**Is Riff Quest open source?**
+No. This repository contains the installers, not the source code.
+
+## Help
+
+- Setup guide: [The desktop app, step by step](https://riff.quest/wiki/desktop-app)
+- Problem with an installer or an update: [open an issue](https://github.com/Michaljapko/riff-quest-releases/issues)
+- Anything else: [Discord](https://discord.gg/6yJmsZW2Ne)
